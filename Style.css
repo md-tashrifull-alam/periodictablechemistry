@@ -1,0 +1,949 @@
+/* ===== Reset ===== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+/* ===== Background ===== */
+
+body{
+
+    min-height:100vh;
+
+    background:linear-gradient(135deg,#050816,#111827,#000);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    color:white;
+
+    overflow-x:hidden;
+
+}
+
+/* ===== Title ===== */
+
+.title{
+
+    margin:30px 0;
+
+    font-size:40px;
+
+    letter-spacing:2px;
+
+    text-shadow:0 0 20px cyan;
+
+}
+
+/* ===== 3D Scene ===== */
+
+.scene{
+
+    perspective:1400px;
+
+}
+
+/* ===== Table ===== */
+#periodic-table{
+
+    display:grid;
+
+    grid-template-columns:repeat(18,75px);
+
+    grid-template-rows:repeat(9,75px);
+
+    gap:8px;
+
+    transform:rotateX(20deg);
+
+    transform-style:preserve-3d;
+
+    position:relative;
+
+}/* 3D Interactive Periodic Table - starter full stylesheet */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Poppins,Arial,sans-serif;
+background:linear-gradient(135deg,#050816,#111827,#000);
+color:#fff;min-height:100vh;padding:20px}
+header{text-align:center;margin-bottom:20px}
+.toolbar{display:flex;justify-content:center;margin:15px 0}
+#search{width:340px;padding:12px;border-radius:10px;border:none;background:#222;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:15px 0}
+.legend div{display:flex;align-items:center;gap:6px;font-size:14px}
+.legend span{display:inline-block;width:18px;height:18px;border-radius:4px}
+.scene{perspective:1400px;display:flex;justify-content:center}
+#periodic-table{
+display:grid;
+grid-template-columns:50px repeat(18,75px);
+grid-template-rows:50px repeat(9,75px);
+gap:8px;
+transform:rotateX(0deg);}
+/*transform-style:preserve-3d;
+transition:.4s}*/
+/*#periodic-table:hover{transform:rotateX(10deg) rotateY(4deg)}*/
+.element{
+border-radius:10px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+font-weight:700;
+border:1px solid rgba(255,255,255,.15);
+backdrop-filter:blur(8px);
+transition:.25s}
+.element:hover{transform:translateY(-8px) scale(1.05);box-shadow:0 0 20px cyan}
+.number{font-size:11px}
+.symbol{font-size:24px}
+.popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);justify-content:center;align-items:center}
+.popup-content{width:min(92%,520px);background:#111;border-radius:14px;padding:20px;box-shadow:0 0 25px cyan}
+#close{float:right;font-size:28px;cursor:pointer}
+.popup table{width:100%;border-collapse:collapse}
+.popup td{padding:8px;border-bottom:1px solid #333}
+.alkali,.legend .alkali{background:#ff3b30}
+.alkaline,.legend .alkaline{background:#ff9500}
+.transition,.legend .transition{background:#007aff}
+.post-transition,.legend .post-transition{background:#6c757d}
+.metalloid,.legend .metalloid{background:#34c759}
+.nonmetal,.legend .nonmetal{background:#ffd60a;color:#111}
+.halogen,.legend .halogen{background:#00d9ff;color:#111}
+.noble,.legend .noble{background:#9d4edd}
+.lanthanide,.legend .lanthanide{background:#ff4ecd}
+.actinide,.legend .actinide{background:#ff6f91}
+footer{text-align:center;margin-top:25px;color:#bbb}
+@media(max-width:1400px){#periodic-table{transform:scale(.8)}}
+@media(max-width:1000px){#periodic-table{transform:scale(.6);transform-origin:top center}}
+@media(max-width:700px){#periodic-table{transform:scale(.42);transform-origin:top center}}
+
+/* NOTE:
+This is a functional starter stylesheet. A true "complete" stylesheet
+for all requested animations/themes would exceed chat size limits.
+
+
+#periodic-table:hover{
+
+    transform:rotateX(10deg) rotateY(5deg);
+
+}
+
+/* ===== Element Box ===== */
+
+.element{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 0 10px rgba(255,255,255,.2);
+
+}
+
+/* Hover */
+
+  .element:hover{
+
+    transform:None;
+
+    box-shadow:0 0 25px cyan;
+
+}
+
+/* Number */
+
+.number{
+
+    font-size:12px;
+
+}
+
+/* Symbol */
+
+.symbol{
+
+    font-size:26px;
+
+}
+
+/* ===== Popup ===== */
+
+.popup{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.75);
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.popup-content{
+
+    width:420px;
+
+    background:#111;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    box-shadow:0 0 30px cyan;
+
+    animation:pop .3s;
+
+}
+
+@keyframes pop{
+
+    from{
+
+        transform:scale(.6);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+#close{
+
+    float:right;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+}
+
+/* ===== Category Colors ===== */
+
+.alkali{
+
+    background:#ff3b30;
+
+}
+
+.alkaline{
+
+    background:#ff9500;
+
+}
+
+.transition{
+
+    background:#007aff;
+
+}
+
+.metalloid{
+
+    background:#34c759;
+
+}
+
+.nonmetal{
+
+    background:#ffd60a;
+
+    color:black;
+
+}
+
+.halogen{
+
+    background:#00d9ff;
+
+    color:black;
+
+}
+
+.noble{
+
+    background:#9d4edd;
+
+}
+
+.lanthanide{
+
+    background:#ff4ecd;
+
+}
+
+.actinide{
+
+    background:#ff6f91;
+
+}
+
+/* ========================= */
+/* Search Box */
+/* ========================= */
+
+.toolbar{
+
+    margin-bottom:20px;
+
+}
+
+#search{
+
+    width:320px;
+
+    padding:12px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:10px;
+
+    background:#222;
+
+    color:white;
+
+    font-size:16px;
+
+    box-shadow:0 0 15px cyan;
+
+}
+
+/* ========================= */
+/* Legend */
+/* ========================= */
+
+.legend{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-bottom:30px;
+
+}
+
+.legend div{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:white;
+
+    font-size:14px;
+
+}
+
+.legend span{
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:5px;
+
+    display:inline-block;
+
+}
+.popup table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:15px;
+
+}
+
+.popup td{
+
+    padding:8px;
+
+    border-bottom:1px solid #333;
+
+}
+
+.popup tr:hover{
+
+    background:#1f1f1f;
+
+}
+.table-wrapper{
+    display:flex;
+    flex-direction:column;
+}
+
+
+.group-label{
+
+    display:grid;
+    grid-template-columns:repeat(18,75px);
+    gap:8px;
+
+    margin-bottom:8px;
+
+    text-align:center;
+    font-weight:bold;
+    font-size:18px;
+}
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin:20px 0 10px;
+    color:#fff;
+    text-transform:uppercase;
+    font-family:Arial, sans-serif;
+
+    background:linear-gradient(90deg,#00e5ff,#00ff99,#00e5ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+        0 0 10px rgba(0,229,255,.5),
+        0 0 20px rgba(0,255,153,.4);
+
+    animation:glow 3s ease-in-out infinite;
+}
+
+.title span{
+    display:block;
+    font-size:56px;
+    letter-spacing:4px;
+}
+
+@keyframes glow{
+    0%,100%{
+        filter:brightness(1);
+    }
+    50%{
+        filter:brightness(1.4);
+    }
+}
+
+@media(max-width:768px){
+    .title{
+        font-size:28px;
+    }
+
+    .title span{
+        font-size:36px;
+    }
+}
+.instruction{
+    width:100%;
+    margin:20px auto;
+    text-align:center;
+}
+
+.instruction span{
+
+    display:inline-block;
+
+    padding:15px 35px;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    color:#fff;
+
+    background:linear-gradient(135deg,#00c6ff,#0072ff,#7b2ff7,#ff4ecd);
+
+    background-size:300% 300%;
+
+    border-radius:50px;
+
+    box-shadow:
+    0 0 15px rgba(0,198,255,.5),
+    0 0 30px rgba(123,47,247,.4);
+
+    animation:
+    gradientMove 6s linear infinite,
+    glow 2s ease-in-out infinite alternate,
+    floatText 3s ease-in-out infinite;
+}
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+@keyframes glow{
+
+    from{
+        box-shadow:
+        0 0 10px #00c6ff,
+        0 0 20px #7b2ff7;
+    }
+
+    to{
+        box-shadow:
+        0 0 20px #00eaff,
+        0 0 40px #ff4ecd;
+    }
+
+}
+
+@keyframes floatText{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-5px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+.title-box{
+
+    width:fit-content;
+
+    margin:25px auto;
+
+    padding:20px 50px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 0 20px rgba(0,255,255,.25),
+        0 0 50px rgba(111,0,255,.15);
+
+}
+.period-label{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#00ffff;
+
+    text-shadow:
+        0 0 10px cyan,
+        0 0 20px cyan;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(8px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    height:75px;
+
+}
+.group-label{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:75px;
+
+    height:45px;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#00ffff;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:10px;
+
+    text-shadow:
+        0 0 10px cyan,
+        0 0 20px cyan;
+
+}
+/* ===========================
+   Responsive Periodic Table
+=========================== */
+
+.container{
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:20px;
+    scrollbar-width:thin;
+}
+
+.container::-webkit-scrollbar{
+    height:10px;
+}
+
+.container::-webkit-scrollbar-thumb{
+    background:#00e5ff;
+    border-radius:10px;
+}
+
+#periodic-table{
+    width:max-content;
+    margin:auto;
+    transform-origin:top left;
+    transition:.4s;
+}
+
+/* ---------- 4K ---------- */
+
+@media (min-width:1600px){
+
+#periodic-table{
+
+    transform:scale(1);
+
+}
+
+}
+
+/* ---------- Laptop ---------- */
+
+@media (max-width:1366px){
+
+#periodic-table{
+
+    transform:scale(.88);
+
+}
+
+}
+
+/* ---------- Small Laptop ---------- */
+
+@media (max-width:1200px){
+
+#periodic-table{
+
+    transform:scale(.78);
+
+}
+
+.main-title{
+
+    font-size:42px;
+
+}
+
+.main-title span{
+
+    font-size:56px;
+
+}
+
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width:992px){
+
+#periodic-table{
+
+    transform:scale(.65);
+
+}
+
+.main-title{
+
+    font-size:34px;
+
+}
+
+.main-title span{
+
+    font-size:46px;
+
+}
+
+.instruction span{
+
+    font-size:18px;
+
+}
+
+.group-label{
+
+    font-size:16px;
+
+}
+
+.period-label{
+
+    font-size:16px;
+
+}
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:768px){
+
+body{
+
+    overflow-x:auto;
+
+}
+
+.container{
+
+    overflow-x:auto;
+
+}
+
+#periodic-table{
+
+    transform:scale(.48);
+
+}
+
+.main-title{
+
+    font-size:28px;
+
+}
+
+.main-title span{
+
+    font-size:36px;
+
+}
+
+.instruction span{
+
+    font-size:15px;
+
+    padding:10px 18px;
+
+}
+
+.search-box{
+
+    width:95%;
+
+}
+
+#popup-content{
+
+    width:95%;
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+}
+
+.group-label{
+
+    width:60px;
+
+    height:35px;
+
+    font-size:14px;
+
+}
+
+.period-label{
+
+    width:35px;
+
+    height:60px;
+
+    font-size:14px;
+
+}
+
+.element{
+
+    width:60px;
+
+    height:60px;
+
+}
+
+.symbol{
+
+    font-size:20px;
+
+}
+
+.number{
+
+    font-size:11px;
+
+}
+
+}
+
+/* ---------- Small Mobile ---------- */
+
+@media (max-width:480px){
+
+#periodic-table{
+
+    transform:scale(.38);
+
+}
+
+.main-title{
+
+    font-size:22px;
+
+}
+
+.main-title span{
+
+    font-size:28px;
+
+}
+
+.instruction span{
+
+    font-size:13px;
+
+}
+
+.element{
+
+    width:55px;
+
+    height:55px;
+
+}
+
+.symbol{
+
+    font-size:18px;
+
+}
+
+.number{
+
+    font-size:10px;
+
+}
+
+.group-label{
+
+    width:55px;
+
+    height:30px;
+
+}
+
+.period-label{
+
+    width:30px;
+
+    height:55px;
+
+}
+
+}
+
+/* Smooth Hover */
+
+.element{
+
+    transition:.25s ease;
+
+}
+
+.element:hover{
+
+    transform:scale(1.08);
+
+    z-index:100;
+
+}
