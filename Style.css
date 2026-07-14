@@ -863,3 +863,47 @@ body{
     transform:scale(.92);
 
 }
+
+.table-wrapper{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    overflow-y:hidden;
+
+    -webkit-overflow-scrolling:touch;
+
+    padding:10px;
+
+}
+
+#periodic-table{
+
+    min-width:1500px;
+
+    width:max-content;
+
+}
+
+.table-note{
+
+    min-width:1500px;
+
+    width:max-content;
+
+    margin-top:20px;
+
+    padding:12px 20px;
+
+    text-align:center;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#00eaff;
+
+    text-shadow:0 0 10px cyan;
+
+}
